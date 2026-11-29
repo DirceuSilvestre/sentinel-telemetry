@@ -1,0 +1,10 @@
+build/*.exe
+data/*.db
+data/*.db-wal
+
+build/
+data/
+
+*.exe
+*.o
+*.db

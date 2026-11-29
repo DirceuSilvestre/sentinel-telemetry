@@ -1,30 +1,13 @@
+#include "watcher.h"
+#include "clock_utils.h"
+
 #include <windows.h>
-#include <tlhelp32.h>
-#include <string.h>
 #include <stdbool.h>
 #include <stdio.h>
 
-// Qual é o PID do executável X neste momento?
-DWORD PID_atual(const char* nome_alvo)
-{
-    HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-    if (hSnapshot == INVALID_HANDLE_VALUE) { return 0; }
-    PROCESSENTRY32 ficha;
-    ficha.dwSize = sizeof(PROCESSENTRY32);
-    if (Process32First(hSnapshot, &ficha))
-    {
-        do 
-        {  
-            if (_stricmp(ficha.szExeFile, nome_alvo) == 0)
-            {
-                CloseHandle(hSnapshot);
-                return ficha.th32ProcessID;
-            }
-        } while (Process32Next(hSnapshot, &ficha));
-    }
-    CloseHandle(hSnapshot);
-    return 0;
-}
+
+
+// Qual é o Process ID do executável X neste momento?
 
 int main(void)
 {
@@ -53,6 +36,9 @@ int main(void)
                 int segundo = tempo%60;
                 printf("Partida encerrada!\nDuracao:\n");
                 printf("%dh %dm %ds\n", hora, minuto, segundo);
+                DataHoraSessao SessaoAtual;
+                SessaoAtual = obter_data_hora_atual();
+                printf("%s - %d/%d/%d\n", SessaoAtual.periodo, SessaoAtual.dia, SessaoAtual.mes, SessaoAtual.ano);
             }
         }
     }

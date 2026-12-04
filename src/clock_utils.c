@@ -2,6 +2,7 @@
 
 #include <time.h>
 #include <string.h>
+#include <stdio.h>
 
 DataHoraSessao obter_data_hora_atual(void)
 {
@@ -35,7 +36,7 @@ DataHoraSessao obter_data_hora_atual(void)
     }
     else
     {
-        printf("Erro na função obter_data_hora_atual do arquivo clock_utils, revisao lógica.\n");
+        printf("Erro na funcao obter_data_hora_atual do arquivo clock_utils, revisao logica.\n");
     }
     return SessaoAtual;
 }
